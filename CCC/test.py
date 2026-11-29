@@ -1,17 +1,18 @@
-#J3 Climb — Step 1: Alternating Turn / Score Ledger
+#J3 Climb — Step 2: Run-Length & Pattern Compression
 import sys
-n = int(sys.stdin.readline().strip())
-a = 0
-b = 0
-for i in range(n):
-    inp = sys.stdin.readline().strip()
-    if inp == 'A':
-        a += 2
-        b -= 1
-    else:
-        b += 2
-        a -= 1
-    a = max(0, a)
-    b = max(0, b)
+sys.stdin.readline()
 
-print(f'{a} {b}')
+s = sys.stdin.readline().strip()
+
+ans = ''
+count = 1
+for i in range(len(s) - 1):
+    if s[i] == s[i+1]:
+        count += 1
+    else:
+        ans += f'{count} {s[i]} '
+        count = 1
+
+ans += f'{count} {s[-1]}'
+
+print(ans)
