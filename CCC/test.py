@@ -1,26 +1,20 @@
-#J3 Climb — Step 3: Grid / 2D Neighbor & Occupancy Count
-
-n = int(input())
-
-a = [input() for _ in range(n)]
-
+# Practice Problem: Sheltered Empty Spaces
+n = int(input().strip())
+a = [input().strip() for _ in range(n)]
 ans = 0
-
-direction = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-
-for i in range(n):
-    for j in range(n):
-        if a[i][j] == '#':
+dirs = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+for r in range(n):
+    for c in range(n):
+        if a[r][c] == '.':
             count = 0
-            # for every direction (4)
-            for di, dj in direction:
-                ni = i + di
-                nj = j + dj
-                # bound check
-                if 0 <= ni < n and 0 <= nj < n:
-                    if a[ni][nj] == '#':
+            for dr, dc in dirs:
+                nr = r + dr
+                nc = c + dc
+
+                if 0 <= nr < n and 0 <= nc < n:
+                    if a[nr][nc] == '#':
                         count += 1
-                        
             if count >= 2:
                 ans += 1
+
 print(ans)
