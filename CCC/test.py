@@ -1,30 +1,26 @@
 #J3 Climb — Step 3: Grid / 2D Neighbor & Occupancy Count
-import sys
 
-n = int(sys.stdin.readline())
+n = int(input())
 
 a = [input() for _ in range(n)]
 
 ans = 0
-for i in range(1, len(a) - 1):
-    for j in range(1, len(a[i]) - 1):
-        count = 0
-        #a[i][j] is cell thats not at the border
-        if a[i][j] == '#':
-            #up
-            if a[i - 1][j] == '#':
-                count += 1
-            #down
-            if a[i + 1][j] == '#':
-                count += 1
-            #left
-            if a[i][j - 1] == '#':
-                count += 1
-            #right
-            if a[i][j - 1] == '#':
-                count += 1
 
+direction = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+for i in range(n):
+    for j in range(n):
+        if a[i][j] == '#':
+            count = 0
+            # for every direction (4)
+            for di, dj in direction:
+                ni = i + di
+                nj = j + dj
+                # bound check
+                if 0 <= ni < n and 0 <= nj < n:
+                    if a[ni][nj] == '#':
+                        count += 1
+                        
             if count >= 2:
                 ans += 1
-
 print(ans)
