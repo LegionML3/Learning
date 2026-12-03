@@ -1,39 +1,23 @@
-# J4 Warmup: Forest Spread & Decay ($K$ Rounds)
+from collections import deque
 
-n, rounds = map(int, input().split())
-ans = 0
-a = [input().strip() for _ in range(n)]
+rows, columns = map(int, input().split())
 
-d = [(0, -1), (0, 1), (1, 0), (-1, 0)]
-for k in range(rounds):
-    new = [['.'] * n for _ in range(n)]
-    for r in range(n):
-        for c in range(n):
-            count = 0
-            for dr, dc in d:
+grid = [input().strip() for _ in range(rows)]
 
-                nr = r + dr
-                nc = c + dc
-                if 0 <= nr < n and 0 <= nc < n:
-                    if a[nr][nc] == 'T':
-                        count += 1
+directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]
 
-            if a[r][c] == '.':
-                if count >= 2:
-                    new[r][c] = 'T'
-                else:
-                    new[r][c] = '.'
-
-            else:
-                if count >= 4:
-                    new[r][c] = '.'
-                else:
-                    new[r][c] = 'T'
-    a = new
-
-for i in range(n):
-    for j in range(n):
-        if a[i][j] == 'T':
-            ans += 1
-
-print(ans)        
+visited = [[False] * columns for _ in range(rows)]
+q = deque()
+q.append((0, 0))
+visited[0][0] = True
+count = 0
+while len(q) > 0:
+    r, c = q.popleft()
+    for dr, dc in directions:
+        nr, nc = r + dr, c + dc
+        if 0 <= nr < rows and 0 <= nc < columns:
+            if grid[nr][nc] == '.' and visited[nr][nc] == False:
+                q.append((nr, nc))
+                visited[nr][nc] = True
+    count += 1
+print(count)
