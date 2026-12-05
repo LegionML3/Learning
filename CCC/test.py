@@ -1,4 +1,3 @@
-from collections import deque
 
 rows, columns = map(int, input().split())
 
@@ -9,14 +8,14 @@ directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 
 end = (rows - 1, columns - 1)
 
-q = deque()
+q = []
 q.append((0, 0))
 distance[0][0] = 0
 
 reachable = False
 
 while len(q) > 0: 
-    r, c = q.popleft()
+    r, c = q.pop(-1)
     if (r, c) == end:
         print(distance[r][c])
         reachable = True
