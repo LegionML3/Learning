@@ -1,33 +1,27 @@
+from collections import deque
 
-rows, columns = map(int, input().split())
-
-grid = [input() for _ in range(rows)]
+rows, columns = map(int, input().strip().split())
+grid = [input().strip() for _ in range(rows)]
 distance = [[-1] * columns for _ in range(rows)]
+directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+q = deque()
 
-directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+for r in range(rows):
+    for c in range(columns):
+        if grid[r][c] == 'S':
+            distance[r][c] = 0
+            q.append((r, c))
 
-end = (rows - 1, columns - 1)
 
-q = []
-q.append((0, 0))
-distance[0][0] = 0
-
-reachable = False
-
-while len(q) > 0: 
-    r, c = q.pop(-1)
-    if (r, c) == end:
-        print(distance[r][c])
-        reachable = True
-        break
-
+while len(q) > 0:
+    r, c = q.popleft()
     for dr, dc in directions:
-        nr = r + dr
-        nc = c + dc
+        nr, nc = r + dr, c + dc
         if 0 <= nr < rows and 0 <= nc < columns:
-            if grid[nr][nc] == '.' and distance[nr][nc] < 0:
+            if not grid[nr][nc] == '#' and distance[nr][nc] == -1:
                 distance[nr][nc] = distance[r][c] + 1
                 q.append((nr, nc))
 
-if not reachable:
-    print(-1)
+
+ans = distance[rows - 1][columns - 1]
+print(ans if ans >= 0 else -1)
