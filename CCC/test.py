@@ -45,3 +45,5 @@ while len(q_dis) > 0:
 ans = distance[end_x][end_y]
 
 print(ans if ans >= 0 else -1)
+
+#soltuion
