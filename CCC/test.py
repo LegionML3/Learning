@@ -1,47 +1,27 @@
 from collections import deque
-rows, columns = map(int, input().split())
-grid = [input().strip() for _ in range(rows)]
+slime = set()
+slime.add((0, 0))
+position = [0, 0]
+q = deque()
+slime_count = 0
 
-directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]
+for _ in range(int(input())):
+    command = input().strip()
+    c, n = command[:1], command[1:] 
+    q.append((c, n))
 
-spores = [[-1] * columns for _ in range(rows)]
-moves = [[-1] * columns for _ in range(rows)]
+while len(q) > 0:
+    c, n_raw = q.popleft()
+    n = int(n_raw)
+    for i in range(n):
+        if c == 'S': position[1] -= 1
+        elif c == 'N': position[1] += 1
+        elif c == 'W': position[0] -= 1
+        elif c == 'E': position[0] += 1
+        #position update
+        if (position[0], position[1]) in slime:
+            slime_count += 1
+        else:
+            slime.add((position[0], position[1]))
 
-q_s = deque()
-q_m = deque()
-
-for r in range(rows):
-    for c in range(columns):
-        element = grid[r][c]
-        if element == 'S':
-            spores[r][c] = 0
-            q_s.append((r, c))
-        elif element == 'A':
-            moves[r][c] = 0
-            q_m.append((r, c))
-        elif element == 'E':
-            end_r, end_c = r, c
-
-while len(q_s) > 0:
-    r, c = q_s.popleft()
-    for dr, dc in directions:
-        nr, nc = r+dr, c+dc
-        if 0 <= nr < rows and 0 <= nc < columns:
-            if grid[nr][nc] != '#' and spores[nr][nc] == -1:
-                spores[nr][nc] = spores[r][c] + 3
-                q_s.append((nr, nc))
-
-while len(q_m) > 0:
-    r, c = q_m.popleft()
-    t = moves[r][c] + 1
-    for dr, dc in directions:
-        nr, nc = r+dr, c+dc
-        if 0 <= nr < rows and 0 <= nc < columns:
-            safe = t < spores[nr][nc] or spores[nr][nc] == -1
-            if grid[nr][nc] != '#' and moves[nr][nc] == -1 and safe:
-                moves[nr][nc] = moves[r][c] + 1
-                q_m.append((nr, nc))
-
-ans = moves[end_r][end_c]
-
-print(ans if ans >= 0 else -1)
+print(slime_count)
