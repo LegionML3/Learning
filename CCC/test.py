@@ -74,3 +74,4 @@ for i in range(rows):
             qf.append((i, j, 0 ))
 print(grid)
 #lock in for CCC
+#lock in more
