@@ -1,15 +1,17 @@
 from sys import stdin
 
-n, b = map(int, stdin.readline().split())
-c = list(map(int, stdin.readline().split()))
-l = 0
-cost = 0
-longest = 0
-for r in range(n):
-    cost += c[r]
-    while cost > b:
-        cost -= c[l]
-        l += 1
-    longest = max(longest, r - l + 1)
+n, t = map(int, stdin.readline().split())
+s = list(stdin.readline().strip())
+swaps = 0
+for time in range(t):
+    i = 0
+    while i < n - 1:
+        if s[i] == 'F' and s[i+1] == 'S':
+            s[i], s[i+1] = s[i+1], s[i]
+            swaps += 1
+            i += 2
+        else:
+            i += 1
 
-print(longest)
+print(''.join(s))
+print(swaps)
