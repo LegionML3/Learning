@@ -1,17 +1,15 @@
-import sys
+from sys import stdin
 
-n = int(sys.stdin.readline())
-s = sys.stdin.readline().strip()
-pos = 0
-ans = False
+n, b = map(int, stdin.readline().split())
+c = list(map(int, stdin.readline().split()))
+l = 0
+cost = 0
+longest = 0
+for r in range(n):
+    cost += c[r]
+    while cost > b:
+        cost -= c[l]
+        l += 1
+    longest = max(longest, r - l + 1)
 
-for i in range(n):
-    if s[i] == 'R':
-        pos += 1
-    elif s[i] == 'L':
-        pos -= 1
-
-    if i > 0 and pos == 0:
-        ans = True
-
-print('YES' if ans else 'NO') 
+print(longest)
