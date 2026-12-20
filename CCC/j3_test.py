@@ -1,14 +1,22 @@
-import sys
-n = int(sys.stdin.readline())
+from sys import stdin
+n, k_u = map(int, stdin.readline().split())
+s = stdin.readline().strip()
 
-scores = [int(sys.stdin.readline()) for _ in range(n)]
 
-unique = set()
+def atMost(k):
+    l = 0
+    curr_k = 0
+    count = 0
+    for r in range(n):
+        if s[r] == 'H':
+            curr_k += 1
 
-for num in scores:
-    if not num in unique:
-        unique.add(num)
+        while curr_k > k:
+            if s[l] == 'H':
+                curr_k -= 1
+            l += 1
+        count += r - l + 1
+    return count
 
-third = sorted(unique)[-3]
-
-print(third, scores.count(third))
+ans = atMost(k_u) - atMost(k_u - 1)
+print(ans)
