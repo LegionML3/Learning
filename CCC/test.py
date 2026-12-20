@@ -19,3 +19,4 @@ for r in range(n):
     count += r - l + 1
 
 print(count)
+#Motivation
