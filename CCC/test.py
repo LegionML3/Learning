@@ -1,30 +1,22 @@
-import sys
+from sys import stdin
 
-n = int(sys.stdin.readline())
+n, max_h = map(int, stdin.readline().split())
+s = stdin.readline().strip()
 
-q = [sys.stdin.readline().strip() for _ in range(n)]
-
-pos = [0, 0]
-slimed_out = set()
-slimed_out.add((0, 0))
-
+l = 0
 count = 0
-for item in q:
-    c, num = item[:1], int(item[1:])
+current = 0
 
-    for i in range(num):
-        if c == 'S':
-            pos[1] -= 1
-        elif c == 'N':
-            pos[1] += 1
-        elif c == 'W':
-            pos[0] -= 1
-        elif c == 'E':
-            pos[0] += 1
+for r in range(n):
+    if s[r] == 'H':
+        current += 1
 
-        if (pos[0], pos[1]) in slimed_out:
-            count += 1
-        else:
-            slimed_out.add((pos[0], pos[1]))
+    while current > max_h:
+        if s[l] == 'H':
+            current -= 1
+        l += 1
+
+    count += r - l + 1
 
 print(count)
+#Motivation
