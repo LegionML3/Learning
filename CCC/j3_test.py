@@ -1,14 +1,10 @@
-import sys
-n = int(sys.stdin.readline())
+from sys import stdin
+import heapq
 
-scores = [int(sys.stdin.readline()) for _ in range(n)]
+n, m = map(int, stdin.readline().split())
+a = list(map(int, stdin.readline().strip().split()))
+heapq.heapify(a)
 
-unique = set()
-
-for num in scores:
-    if not num in unique:
-        unique.add(num)
-
-third = sorted(unique)[-3]
-
-print(third, scores.count(third))
+for i in range(m):
+    m = heapq.heapreplace(a, a[0] + 1)  
+    print(m)

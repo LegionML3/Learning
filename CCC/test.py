@@ -1,24 +1,30 @@
 import sys
 
 n = int(sys.stdin.readline())
-a = [sys.stdin.readline().strip() for _ in range(n)]
 
-left = 0
-p_count = 0
-longest = 0
+q = [sys.stdin.readline().strip() for _ in range(n)]
 
-for r in range(len(a)):
-    if a[r] == 'P':
-        p_count += 1
-    
-    while p_count > 1:
-        if a[left] == 'P':
-            p_count -= 1
-        left += 1
+pos = [0, 0]
+slimed_out = set()
+slimed_out.add((0, 0))
 
-    longest = max(longest, r - left + 1)
-    if p_count == 0:
-        longest -= 1
+count = 0
+for item in q:
+    c, num = item[:1], int(item[1:])
 
-    
-print(longest)
+    for i in range(num):
+        if c == 'S':
+            pos[1] -= 1
+        elif c == 'N':
+            pos[1] += 1
+        elif c == 'W':
+            pos[0] -= 1
+        elif c == 'E':
+            pos[0] += 1
+
+        if (pos[0], pos[1]) in slimed_out:
+            count += 1
+        else:
+            slimed_out.add((pos[0], pos[1]))
+
+print(count)
