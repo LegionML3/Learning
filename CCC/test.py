@@ -1,22 +1,24 @@
 from sys import stdin
 
-n, max_h = map(int, stdin.readline().split())
-s = stdin.readline().strip()
+cases = int(stdin.readline())
 
-l = 0
-count = 0
-current = 0
+for case in range(cases):
+    n = int(stdin.readline())
+    a = list(map(int, stdin.readline().split()))
 
-for r in range(n):
-    if s[r] == 'H':
-        current += 1
-
-    while current > max_h:
-        if s[l] == 'H':
-            current -= 1
-        l += 1
-
-    count += r - l + 1
-
-print(count)
-#Motivation
+    i = 0
+    print()
+    end_s = 0
+    while len(a) != 1:
+        new = []
+        while i < n - 1:
+            print(a[i], a[i+1])
+            end_s = max(a[i], a[i+1]) - 1
+            new.append(end_s)
+            print(end_s)
+            i += 2
+        print(new)
+        a = new
+        a = [1]
+        
+    print()
