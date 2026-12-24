@@ -1,13 +1,14 @@
-n = int(input())
+from sys import stdin
+
+n = int(stdin.readline())
+s = list(map(int, stdin.readline().split()))
+
 P = [0]
-s = list(map(int, input().split()))
+count = 0
 for i in range(n):
     P.append(P[i] + s[i])
-found = False
-for r in range(n):
-    if P[r] == P[n] - P[r+1]:
-        print(r)
-        found = True
-        break
 
-if not found: print(-1)
+for r in range(1, n+1):
+    if P[r] - P[r - 1] < 0: count += 1
+
+print(count)
