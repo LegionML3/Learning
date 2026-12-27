@@ -1,14 +1,18 @@
 from sys import stdin
-
-n = int(stdin.readline())
-s = list(map(int, stdin.readline().split()))
+n, k = map(int, stdin.readline().split())
+a = list(map(int, stdin.readline().split()))
 
 P = [0]
-count = 0
+
 for i in range(n):
-    P.append(P[i] + s[i])
+    P.append(P[i] + a[i])
 
-for r in range(1, n+1):
-    if P[r] - P[r - 1] < 0: count += 1
+maximum = P[k] - P[0]
 
-print(count)
+for l in range(n - k + 1):
+    r = l+k-1
+    block_val = P[r+1] - P[l]
+    if block_val > maximum:
+        maximum = block_val
+
+print(maximum)
