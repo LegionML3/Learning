@@ -1,13 +1,28 @@
 from sys import stdin
-n = int(stdin.readline())
-a = [list(map(int, stdin.readline().split())) for _ in range(n)]
+n, target = map(int, stdin.readline().split())
+b = [tuple(map(int, stdin.readline().split())) for _ in range(n)]
+intervals = []
+for x, r in b:
+    l, r = max(0, x - r), x + r
+    intervals.append([l, r])
+intervals.sort()
 
-a.sort(key=lambda a: a[1])
-last_end = -1
 count = 0
-for s, e in a:
-    if s >= last_end:
-        count += 1
-        last_end = e
+covered = 0
+i = 0
 
-print(count)
+while covered < target:
+    best_end = covered
+    while i < n and intervals[i][0] <= covered:
+        if intervals[i][1] > best_end:
+            best_end = intervals[i][0]
+        i += 1
+
+    if best_end == covered:
+        print(-1)
+        break
+    covered = best_end
+    count += 1
+
+else:
+    print(count)
