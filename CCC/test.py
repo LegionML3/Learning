@@ -1,28 +1,47 @@
 from sys import stdin
-n, target = map(int, stdin.readline().split())
-b = [tuple(map(int, stdin.readline().split())) for _ in range(n)]
-intervals = []
-for x, r in b:
-    l, r = max(0, x - r), x + r
-    intervals.append([l, r])
-intervals.sort()
+m, n, k = map(int, stdin.readline().split())
+s = stdin.readline().strip()
+directions = [(1, 0), (0, -1), (-1, 0), (0, 1)]
+heading = 0 # east
+dir_maps = {
+    0: 'E',
+    1: 'S',
+    2: 'W',
+    3: 'N'
+}
+pos = [0, 0]
+pads = set(tuple(map(int, stdin.readline().split())) for _ in range(n))
+def updateHeading(val):
+    if heading + val > 3:
+        return 0
+    elif heading + val < 0:
+        return 3
+    else:
+        return heading + val
 
-count = 0
-covered = 0
-i = 0
 
-while covered < target:
-    best_end = covered
-    while i < n and intervals[i][0] <= covered:
-        if intervals[i][1] > best_end:
-            best_end = intervals[i][0]
-        i += 1
 
-    if best_end == covered:
-        print(-1)
-        break
-    covered = best_end
-    count += 1
+for i in range(k):
+    on_pad = False
+    for c in s:
+        if c == 'F':
+            pos[0] += directions[heading][0]
+            pos[1] += directions[heading][1]
+            if tuple(pos) in pads:
+                on_pad = True
+        if c == 'R':
+            if on_pad:
+                heading = updateHeading(-1)
+                on_pad = False
+            else:
+                heading = updateHeading(1)
 
-else:
-    print(count)
+        if c == 'L':
+            if on_pad:
+                heading = updateHeading(1)
+                on_pad = False
+            else:
+                heading = updateHeading(-1)
+                
+    print(pos[0], pos[1], dir_maps[heading])
+
